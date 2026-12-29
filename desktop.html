@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="Shreya Rani, product and UI/UX designer. I design money apps for people who aren't finance people. A portfolio styled as a handmade journal.">
-<meta property="og:type" content="website"><meta property="og:title" content="Shreya Rani, a little book of work"><meta property="og:description" content="I design money apps for people who aren't finance people. Flip through the journal."><meta property="og:image" content="images/og-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="description" content="Shreya Rani, product designer. I make things make sense. A portfolio styled as a handmade journal.">
+<meta property="og:type" content="website"><meta property="og:title" content="Shreya Rani, a little book of work"><meta property="og:description" content="I make things make sense. Flip through the journal."><meta property="og:image" content="images/og-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Shreya Rani, a little book of work"><meta name="twitter:image" content="images/og-preview.png">
 <meta name="theme-color" content="#3b5a44">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='5' fill='%233b5a44'/%3E%3Crect x='16' y='14' width='32' height='20' fill='%23fbf8f0'/%3E%3Cpath d='M10 6h6v52h-6z' fill='%232a3f30'/%3E%3C/svg%3E">
@@ -807,7 +807,7 @@ function initSwipe(){let p=null;const b=document.getElementById('book');b.addEve
 function initLeaf(start){
 const book=document.getElementById('book'),pgs=[...document.querySelectorAll('.spread .pg')],bk=document.createElement('div');bk.className='bk';
 const mk=c=>{const x=document.createElement('div');x.className=c;return x};
-const COVER=`<span class="cvb"></span><span class="band"></span><span class="st" style="left:46px;top:58px">✦</span><span class="st" style="right:96px;top:84px;font-size:15px">✦</span><span class="st" style="left:70px;bottom:92px;font-size:15px">✦</span><span class="st" style="right:100px;bottom:70px">✦</span><div class="lab"><i class="tape"></i><p class="cap">a little book of</p><h1>DESIGN &amp; DOODLES</h1><p class="cap sub">portfolio</p><p class="cap by">of Shreya Rani</p></div><p class="meta">UI/UX · web &amp; mobile · 2026</p><span class="hint">open me →</span>`;
+const COVER=`<span class="cvb"></span><span class="band"></span><span class="st" style="left:46px;top:58px">✦</span><span class="st" style="right:96px;top:84px;font-size:15px">✦</span><span class="st" style="left:70px;bottom:92px;font-size:15px">✦</span><span class="st" style="right:100px;bottom:70px">✦</span><div class="lab"><i class="tape"></i><p class="cap">a little book of</p><h1>DESIGN &amp; DOODLES</h1><p class="cap sub">portfolio</p><p class="cap by">of Shreya Rani</p></div><p class="meta">I make things make sense.</p><span class="hint">open me →</span>`;
 const cv=mk('pg cv');cv.setAttribute('aria-label','Portfolio cover. Click or drag to open.');cv.innerHTML=COVER;
 const hl=mk('half L'),hr=mk('half R');hr.append(pgs[7]);bk.append(hl,hr);
 const faces=[[cv,pgs[0]],[pgs[1],pgs[2]],[pgs[3],pgs[4]],[pgs[5],pgs[6]]];
@@ -944,7 +944,7 @@ document.querySelectorAll('.cv').forEach(cv=>{if(cv.querySelector('.cvx'))return
 const q=document.createElement('div');q.id='qv';q.setAttribute('role','dialog');q.setAttribute('aria-modal','true');q.setAttribute('aria-label','Quick list of projects');
 const items=[...document.querySelectorAll('.pol')].sort((a,b)=>a.dataset.i-b.dataset.i).map(p=>`<li><button type="button" data-q="${p.dataset.i}"><b>${(+p.dataset.i+1+'').padStart(2,'0')}</b><strong>${p.querySelector('h3').textContent}</strong><em>${p.querySelector('.rt')?p.querySelector('.rt').textContent:''}</em><span>${p.querySelector('p').textContent}</span></button></li>`).join('');
 const mail=($('a.mail')||{}).href||'mailto:whyuxshreya@gmail.com';
-q.innerHTML=`<div class="qp"><button class="qx" type="button" data-qx>\u2715 close</button><h2>Shreya Rani</h2><p class="qs">I design money apps for people who aren\u2019t finance people</p><ol>${items}</ol><div class="ql"><a href="Shreya-Sharma-Resume.pdf" target="_blank" rel="noopener">resume \u2193</a><a class="s" href="${mail}">email me</a><a class="s" href="https://www.linkedin.com/in/shreyarani-design/" target="_blank" rel="noopener">linkedin</a></div></div>`;document.body.appendChild(q);
+q.innerHTML=`<div class="qp"><button class="qx" type="button" data-qx>\u2715 close</button><h2>Shreya Rani</h2><p class="qs">I make things make sense.</p><ol>${items}</ol><div class="ql"><a href="Shreya-Sharma-Resume.pdf" target="_blank" rel="noopener">resume \u2193</a><a class="s" href="${mail}">email me</a><a class="s" href="https://www.linkedin.com/in/shreyarani-design/" target="_blank" rel="noopener">linkedin</a></div></div>`;document.body.appendChild(q);
 const qOpen=()=>{q.classList.add('on');q.querySelector('.qx').focus();history.replaceState(null,'','#quick')};
 const qClose=()=>{q.classList.remove('on');if(location.hash==='#quick')history.replaceState(null,'','#'+pageHash())};
 document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-qv]')){e.preventDefault();e.stopImmediatePropagation();qOpen();return}
