@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>A card from the journal</title>
+<style>
+html,body{margin:0;min-height:100%}body{background:#a9936a url(images/bg-desk.jpg) center/cover fixed;font:14px/1.5 "DM Mono",monospace;color:#24456e;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}
+.c{background:#fffdf5;border:2px solid #24456e;box-shadow:6px 6px 0 #c3d5d7;padding:12px;max-width:min(94vw,900px);transform:rotate(-1deg)}
+canvas{display:block;width:100%;height:auto;background:#fffdf5}
+p{margin:10px 0 0;text-align:center;font:700 22px Caveat,cursive}
+a,button{font:500 12px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#24456e;border:2px solid #24456e;background:#fbf8f0;border-radius:999px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-block;margin:8px 4px 0}
+.r{text-align:center;transform:rotate(1deg)}
+</style></head><body>
+<div><div class="c"><canvas id="cv" width="1200" height="750"></canvas><p id="t">a card from the journal ✿</p></div>
+<div class="r"><button id="sv">save as image</button><a href="./">open the journal</a></div></div>
+<script>
+(async()=>{
+const W=1200,H=750,C=['#24456e','#d9786a','#3b5a44','#f2b632','#ff8fa6','#8f73d9','#222222'],T=['pencil','pen','eraser'];
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let data;try{
+const b=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/'),bin=atob(b+'==='.slice((b.length+3)%4)),u=Uint8Array.from(bin,c=>c.charCodeAt(0));
+data=JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}catch(e){document.getElementById('t').textContent='couldn’t open this drawing';return}
+const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+const sty=(c,s)=>{if(s.tool==='eraser'){c.globalCompositeOperation='destination-out';c.globalAlpha=1;c.strokeStyle=c.fillStyle='#000';c.lineWidth=s.size*2.4}else{c.globalCompositeOperation='source-over';c.globalAlpha=s.tool==='pencil'?.82:1;c.strokeStyle=c.fillStyle=s.color;c.lineWidth=s.tool==='pencil'?Math.max(2.5,s.size*.55):s.size}c.lineCap=c.lineJoin='round'};
+function seg(c,s,n){const p=s.pts;sty(c,s);if(p.length===1){c.beginPath();c.arc(p[0].x,p[0].y,c.lineWidth/2,0,6.283);c.fill();return}
+c.beginPath();if(n===1){c.moveTo(p[0].x,p[0].y);const m=mid(p[0],p[1]);c.lineTo(m.x,m.y)}else{const a=mid(p[n-2],p[n-1]);const b=mid(p[n-1],p[n]||p[n-1]);c.moveTo(a.x,a.y);c.quadraticCurveTo(p[n-1].x,p[n-1].y,b.x,b.y)}c.stroke()}
+data.forEach(([t,ci,size,f])=>{const pts=[];for(let i=0;i<f.length;i+=2)pts.push({x:f[i],y:f[i+1]});const s={tool:T[t],color:C[ci]||C[0],size,pts};
+if(pts.length===1)seg(ctx,s,0);else{for(let i=1;i<pts.length;i++)seg(ctx,s,i);const l=pts[pts.length-1],m=mid(pts[pts.length-2],l);sty(ctx,s);ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(l.x,l.y);ctx.stroke()}});
+ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+document.getElementById('sv').onclick=()=>{const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.fillStyle='#fffdf5';c.fillRect(0,0,W,H);c.drawImage(cv,0,0);const a=document.createElement('a');a.download='journal-card.png';a.href=o.toDataURL('image/png');a.click()};
+})();
+</script></body></html>

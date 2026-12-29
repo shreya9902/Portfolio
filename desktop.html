@@ -899,7 +899,7 @@ document.addEventListener('click',e=>{if(turned===0&&e.target.closest('.cv'))go(
 go(start,false,true);}
 </script>
 <script id="notes-js">
-(()=>{const EP="https://formsubmit.co/ajax/shreyasharma9702@gmail.com",EP2="https://formsubmit.co/shreyasharma9702@gmail.com",W=1200,H=750;
+(()=>{const KEY="84ddea54-3b16-4bae-a48e-47b76a1bc735",W=1200,H=750;
 const $=s=>document.querySelector(s);
 const st={tool:'pen',color:'#24456e',size:11,strokes:[],cur:null,who:'anon'};
 const cv=$('#ntCv');if(!cv)return;const ctx=cv.getContext('2d');
@@ -933,6 +933,10 @@ const nm=$('#ntName');whos.forEach(b=>b.onclick=()=>{st.who=b.dataset.who;press(
 // send
 const stx=$('#ntSt'),send=$('#ntSend'),ok=$('#ntOk');
 const say=(t,h)=>{if(h){stx.innerHTML=t}else stx.textContent=t};
+async function drawLink(){const C=['#24456e','#d9786a','#3b5a44','#f2b632','#ff8fa6','#8f73d9','#222222'];
+for(const step of [3,5,9,16]){const a=st.strokes.map(s=>{const out=[];let lx=-99,ly=-99;s.pts.forEach((p,i)=>{const x=Math.round(p.x),y=Math.round(p.y);if(i===0||i===s.pts.length-1||Math.hypot(x-lx,y-ly)>=step){out.push(x,y);lx=x;ly=y}});return [s.tool==='pencil'?0:s.tool==='pen'?1:2,Math.max(0,C.indexOf(s.color)),s.size,out]});
+const bytes=new TextEncoder().encode(JSON.stringify(a));const buf=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let bin='';buf.forEach(b=>bin+=String.fromCharCode(b));
+const b64=btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');if(b64.length<5000||step===16)return new URL('view.html',location.href).href+'#'+b64}}
 function card(){const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.fillStyle='#fffdf5';c.fillRect(0,0,W,H);c.drawImage(cv,0,0);return new Promise(r=>o.toBlob(r,'image/png'))}
 $('#ntForm').addEventListener('submit',async e=>{e.preventDefault();
 const msg=$('#ntMsg').value.trim();if(!st.strokes.length&&msg.length<2){say('draw or write something first ✎');return}
@@ -940,17 +944,16 @@ if($('#ntHoney').value)return;
 let last=0;try{last=+localStorage.getItem('jr-note-t')||0}catch(_){}
 if(Date.now()-last<20000){say('one card at a time, give me a sec ☕');return}
 send.disabled=true;say('sending…');
-try{const fd=new FormData();fd.append('name',st.who==='name'&&nm.value.trim()?nm.value.trim():'anonymous');fd.append('message',msg||'(no text, just a drawing)');
-fd.append('_subject','A new note in your journal portfolio ✿');fd.append('_template','table');fd.append('_captcha','false');fd.append('page',location.href.split('#')[0]);
-if(st.strokes.length){const b=await card();if(b)fd.append('attachment',b,'card.png')}
+try{const who=st.who==='name'&&nm.value.trim()?nm.value.trim():'anonymous';
+let link='';if(st.strokes.length){try{link=await drawLink()}catch(_){}}
+const fd=new FormData();fd.append('access_key',KEY);fd.append('subject','A new note in your journal portfolio ✿');fd.append('from_name',who);fd.append('name',who);fd.append('botcheck','');
+fd.append('message',(msg||'(no text, just a drawing)')+(link?'\n\nDRAWING (open this link to see it):\n'+link:'')+'\n\nfrom: '+location.href.split('#')[0]);
 let done=false,why='';
-try{const r=await fetch(EP,{method:'POST',body:fd,headers:{Accept:'application/json'}});const j=await r.json().catch(()=>({}));
-if(r.ok&&String(j.success)==='true')done=true;else why=j.message||('status '+r.status)}catch(e1){why='network'}
-if(!done){try{await fetch(EP2,{method:'POST',body:fd,mode:'no-cors'});done=true}catch(e2){why=why||'network'}}
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd,headers:{Accept:'application/json'}});const j=await r.json().catch(()=>({}));if(r.ok&&j.success)done=true;else why=j.message||('status '+r.status)}catch(e1){why='network'}
 if(!done)throw new Error(why);
 try{localStorage.setItem('jr-note-t',String(Date.now()))}catch(_){}
 say('');ok.hidden=false;document.dispatchEvent(new CustomEvent('note-sent'));
-}catch(err){const body=encodeURIComponent((msg||'')+'\n\n(sent from the journal)');say('couldn’t send ('+String(err.message||'').slice(0,60).replace(/[<>&]/g,'')+'). try again, or write to <b style="user-select:text;-webkit-user-select:text">shreyasharma9702@gmail.com</b> · <a href="mailto:shreyasharma9702@gmail.com?subject=A%20note%20for%20your%20journal&body='+body+'">open mail app</a>',1)}
+}catch(err){const body=encodeURIComponent((msg||'')+'\n\n(sent from the journal)');say('couldn’t send ('+String(err.message||'').slice(0,60).replace(/[<>&]/g,'')+'). try again, or write to <b style="user-select:text;-webkit-user-select:text">whyuxshreya@gmail.com</b> · <a href="mailto:whyuxshreya@gmail.com?subject=A%20note%20for%20your%20journal&body='+body+'">open mail app</a>',1)}
 finally{send.disabled=false}});
 $('#ntAgain').onclick=()=>{ok.hidden=true;st.strokes=[];$('#ntMsg').value='';redraw();say('')};
 })();
