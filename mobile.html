@@ -660,14 +660,6 @@ body:has(#cs.on) #arrt{display:none!important}
 .lm .bk::after{content:'';position:absolute;top:0;bottom:-4.5px;left:calc(50% - 30px);width:60px;pointer-events:none;z-index:70;background:linear-gradient(180deg,transparent calc(100% - 4.5px),#f4efe1 calc(100% - 4.5px),#f4efe1 calc(100% - 3px),#e2dac4 calc(100% - 3px),#e2dac4 calc(100% - 1.5px),#f4efe1 calc(100% - 1.5px)),linear-gradient(90deg,transparent,rgba(70,50,20,.07) 30%,rgba(70,50,20,.2) 47%,rgba(70,50,20,.26) 50%,rgba(70,50,20,.2) 53%,rgba(70,50,20,.07) 70%,transparent)}
 .lm .bk::before{content:'';position:absolute;top:14px;bottom:14px;left:calc(50% - .75px);width:1.5px;z-index:71;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,252,240,.85) 0 9px,transparent 9px 17px);opacity:.55;border-radius:1px}
 </style>
-<style id="closedfix">
-/* closed book: smooth rounded corners on every side, no stepped page-edge corner, hinge groove like a real hardcover */
-.book.lm.closed::before{clip-path:inset(0 0 0 50% round 8px 10px 10px 8px)}
-.lm .pg.cv{border-radius:6px 8px 8px 6px}
-.book.lm.closed .half.R .pg{border-radius:6px 8px 8px 6px!important}.book.lm.closed .leaf .pg:not(.b){border-radius:6px 8px 8px 6px!important}
-.book.lm.closed .half.R{border-radius:6px 8px 8px 6px!important;box-shadow:0 1.5px 0 #f4efe1,0 3px 0 #e2dac4,0 4.5px 0 #f4efe1!important}
-.book.lm.closed .bk::before{opacity:1;top:0;bottom:0;left:calc(50% + 6px);width:5px;border-radius:0;background:linear-gradient(90deg,rgba(0,0,0,.34) 0 1.5px,rgba(255,255,255,.2) 1.5px 3px,rgba(0,0,0,.1) 3px 5px)}
-</style>
 <style id="polish">
 :root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-sheet:cubic-bezier(.32,.72,0,1)}
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
