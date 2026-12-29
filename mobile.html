@@ -612,17 +612,18 @@ body:has(#cs.on) #arrt{display:none!important}
 .ntsw i{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff,0 0 0 3.5px rgba(36,69,110,.3)}
 .ntsw[aria-pressed=true] i{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--navy)}
 .nact{margin-left:auto}
-.npc{position:relative;aspect-ratio:8/5;background:#fffdf5;border:2px solid var(--navy);border-radius:3px;box-shadow:5px 5px 0 var(--ice);overflow:hidden}
+.npc{position:relative;aspect-ratio:2/1;background:#fffdf5;border:2px solid rgba(36,69,110,.12);border-radius:3px;box-shadow:0 0 0 0 var(--ice);overflow:hidden;transition:border-color .2s,box-shadow .2s}.npc:focus-within{border-color:var(--navy);box-shadow:5px 5px 0 var(--ice)}.ncv:focus{outline:none}
 .npc::before{content:'';position:absolute;inset:7px;border:1.5px dashed rgba(36,69,110,.22);pointer-events:none}
 .ncv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
 .lm .pg.nl,.lm .pg.nr{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}.lm .pg.nl::-webkit-scrollbar,.lm .pg.nr::-webkit-scrollbar{display:none}.lm .pg.nl{padding-bottom:90px}
-@media (max-width:820px){.npc{aspect-ratio:2/1}.pg.nr .stamp{width:76px;height:76px;font-size:15px;right:10px;top:12px}}
+@media (min-width:821px){.pg.nl{padding-top:30px;padding-bottom:34px}.ntx{min-height:84px}.lm .pg.nl{overflow-y:hidden}}
+@media (max-width:820px){.pg.nr .stamp{width:76px;height:76px;font-size:15px;right:10px;top:12px}}
 .nhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg);font-size:30px;color:rgba(36,69,110,.35);pointer-events:none;transition:opacity .25s}
 .npc.has .nhint{opacity:0}
 .nstamp{position:absolute;right:12px;top:12px;width:40px;height:46px;border:2px dashed var(--coral);display:grid;place-items:center;color:var(--coral);font-size:20px;transform:rotate(4deg);pointer-events:none;background:rgba(255,255,255,.6)}
 .nlab{display:block;margin:12px 0 2px;font:500 13px DM Mono,monospace;letter-spacing:.06em;color:var(--navy)}
-.ntx{display:block;width:100%;box-sizing:border-box;min-height:96px;resize:none;border:2px solid var(--navy);border-radius:3px;padding:2px 12px;background:repeating-linear-gradient(transparent 0 27px,rgba(36,69,110,.16) 27px 28px),#fffdf8;font:600 22px/28px Caveat,cursive;color:var(--navy);-webkit-user-select:text;user-select:text}
-.ntx:focus,.nname:focus{outline:3px solid rgba(217,120,106,.5);outline-offset:1px}
+.ntx{display:block;width:100%;box-sizing:border-box;min-height:96px;resize:none;border:2px solid rgba(36,69,110,.12);border-radius:3px;transition:border-color .2s;padding:2px 12px;background:repeating-linear-gradient(transparent 0 27px,rgba(36,69,110,.16) 27px 28px),#fffdf8;font:600 22px/28px Caveat,cursive;color:var(--navy);-webkit-user-select:text;user-select:text}
+.ntx:focus,.nname:focus{outline:3px solid rgba(217,120,106,.5);outline-offset:1px}.ntx:focus{border-color:var(--navy)}
 .nwho{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .nname{flex:1 1 160px;min-width:0;min-height:38px;box-sizing:border-box;border:2px solid var(--navy);border-radius:999px;padding:6px 14px;background:#fffdf8;font:500 16px DM Mono,monospace;color:var(--navy);-webkit-user-select:text;user-select:text}
 .nname[hidden]{display:none}
@@ -753,7 +754,7 @@ button,[role=button],.tag,nav.bar,nav.bar *{-webkit-user-select:none;user-select
 </div>
 <div class="nsw" role="group" aria-label="Colours"><button type="button" class="ntsw" data-c="#24456e" style="--c:#24456e" aria-label="navy" aria-pressed="true"><i></i></button><button type="button" class="ntsw" data-c="#d9786a" style="--c:#d9786a" aria-label="coral" aria-pressed="false"><i></i></button><button type="button" class="ntsw" data-c="#3b5a44" style="--c:#3b5a44" aria-label="green" aria-pressed="false"><i></i></button><button type="button" class="ntsw" data-c="#f2b632" style="--c:#f2b632" aria-label="yellow" aria-pressed="false"><i></i></button><button type="button" class="ntsw" data-c="#ff8fa6" style="--c:#ff8fa6" aria-label="pink" aria-pressed="false"><i></i></button><button type="button" class="ntsw" data-c="#8f73d9" style="--c:#8f73d9" aria-label="purple" aria-pressed="false"><i></i></button><button type="button" class="ntsw" data-c="#222222" style="--c:#222" aria-label="black" aria-pressed="false"><i></i></button>
 <span class="ngrp nact"><button type="button" class="nb" id="ntUndo">↶ undo</button><button type="button" class="nb" id="ntClear">tear up</button></span></div>
-<div class="npc"><canvas class="ncv" id="ntCv" width="1200" height="750" role="img" aria-label="Drawing area. Draw with your finger or mouse."></canvas><span class="nhint hand" id="ntHint">draw here ✎</span><span class="nstamp" aria-hidden="true">✿</span></div>
+<div class="npc"><canvas class="ncv" id="ntCv" width="1200" height="600" tabindex="0" role="img" aria-label="Drawing area. Draw with your finger or mouse."></canvas><span class="nhint hand" id="ntHint">draw here ✎</span><span class="nstamp" aria-hidden="true">✿</span></div>
 <label class="nlab" for="ntMsg">write me something</label>
 <textarea class="ntx" id="ntMsg" name="message" maxlength="600" rows="3" placeholder="what did you like, what confused you, what should I add…"></textarea>
 <div class="nwho" role="radiogroup" aria-label="Signature"><button type="button" class="nb" data-who="anon" aria-pressed="true">stay anonymous</button><button type="button" class="nb" data-who="name" aria-pressed="false">sign my name</button><input class="nname" id="ntName" name="name" type="text" maxlength="60" placeholder="your name" aria-label="Your name" hidden></div>
@@ -938,7 +939,7 @@ document.addEventListener('click',e=>{if(turned===0&&e.target.closest('.cv'))go(
 go(start,false,true);}
 </script>
 <script id="notes-js">
-(()=>{const KEY="84ddea54-3b16-4bae-a48e-47b76a1bc735",W=1200,H=750;
+(()=>{const KEY="84ddea54-3b16-4bae-a48e-47b76a1bc735",W=1200,H=600;
 const $=s=>document.querySelector(s);
 const st={tool:'pen',color:'#24456e',size:11,strokes:[],cur:null,who:'anon'};
 const cv=$('#ntCv');if(!cv)return;const ctx=cv.getContext('2d');
@@ -951,7 +952,7 @@ const flag=()=>$('.npc').classList.toggle('has',st.strokes.length>0||!!st.cur);
 const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}};
 // capture-phase so the page-turn drag never starts from the form
 document.addEventListener('pointerdown',e=>{const t=e.target;if(t.closest&&t.closest('.nt')){e.stopPropagation()}
-if(t!==cv||e.button>0)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+if(t!==cv||e.button>0)return;e.preventDefault();try{cv.focus({preventScroll:true})}catch(_){}try{cv.setPointerCapture(e.pointerId)}catch(_){}
 const s={tool:st.tool,color:st.color,size:st.size,pts:[pt(e)]};st.cur=s;seg(ctx,s,0);flag()},true);
 document.addEventListener('pointermove',e=>{if(!st.cur||e.target!==cv&&!cv.hasPointerCapture(e.pointerId))return;e.stopPropagation();
 const s=st.cur,evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];(evs.length?evs:[e]).forEach(ev=>{const p=pt(ev),l=s.pts[s.pts.length-1];if(Math.hypot(p.x-l.x,p.y-l.y)<1.5)return;s.pts.push(p);const n=s.pts.length-1;
