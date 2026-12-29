@@ -114,7 +114,7 @@ nav.bar button[aria-current="page"]{background:var(--navy);color:var(--paper)}na
 #cat .pl{transition:transform .08s linear}
 #cat.happy .eyes{opacity:0}#cat.happy .hap{opacity:1}#cat.happy .blush{opacity:1}#cat.happy .fl{animation:wig .35s ease-in-out 3}
 #cat.shock .ring{transform:scale(1.15)}#cat.shock .pl circle{transform:scale(.55)}
-#cat.sleepy .eyes{transform:scaleY(.3)}#cat.sleepy .zz{opacity:1;animation:zz 2s ease-in-out infinite}
+#cat .cl{opacity:0;transition:opacity .2s}#cat.sleepy .eyes{opacity:0}#cat.sleepy .cl{opacity:1}#cat.sleepy .hap{opacity:0!important}#cat.sleepy .shade{opacity:0!important}#cat.sleepy .zz{opacity:1;animation:zz 2s ease-in-out infinite}
 @keyframes wig{50%{transform:rotate(18deg)}}@keyframes zz{50%{transform:translate(4px,-6px)}}
 #cat .blush{opacity:.55;transition:opacity .2s}
 @media (prefers-reduced-motion:reduce){#cat svg,#scene .gl{animation:none}}
@@ -558,6 +558,7 @@ body.arr #arrt .rs{display:flex}
 #sheet .wwm{order:1;font:500 21px/1.2 Caveat,cursive;color:#24456e;margin:-8px 0 0}
 #sheet .wwm a{color:#d9786a;font-weight:700;text-decoration:underline wavy rgba(217,120,106,.6);text-underline-offset:4px;cursor:pointer}
 #catsw{position:fixed;left:10px;bottom:10px;z-index:61;all:unset;cursor:pointer;position:fixed;left:10px;bottom:62px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fbf8f0;border:2px solid #24456e;font-size:17px;box-shadow:0 1px 1px rgba(0,0,0,.25);z-index:61}
+#cattip{position:fixed;left:54px;bottom:60px;z-index:62;max-width:230px;background:#fffdf5;border:2px solid #24456e;border-radius:14px;padding:9px 13px;font:600 19px/1.15 Caveat,cursive;color:#24456e;box-shadow:3px 3px 0 #c3d5d7;opacity:0;transform:translateX(-8px);pointer-events:none;transition:opacity .3s,transform .3s}#cattip.on{opacity:1;transform:none;pointer-events:auto;cursor:pointer}#cattip::before{content:'';position:absolute;left:-9px;bottom:14px;border:7px solid transparent;border-right:9px solid #24456e;border-left:0}@media (prefers-reduced-motion:reduce){#cattip{transition:none}}
 #catsw:focus-visible{outline:3px solid #d9786a;outline-offset:2px}
 body.nocat #catsw{opacity:.55}
 body.nocat #cat{display:none!important}
@@ -966,6 +967,7 @@ $('#ntAgain').onclick=()=>{ok.hidden=true;st.strokes=[];$('#ntMsg').value='';red
 <ellipse class="blush" cx="16" cy="43" rx="6" ry="3.8" fill="#b0566a"/><ellipse class="blush" cx="48" cy="43" rx="6" ry="3.8" fill="#b0566a"/>
 <g class="eyes"><circle class="ring" cx="22" cy="35" r="8" fill="none" stroke="#f2c94c" stroke-width="3"/><circle class="ring" cx="42" cy="35" r="8" fill="none" stroke="#f2c94c" stroke-width="3"/><g class="pl" id="pl"><circle cx="22" cy="35" r="4.4" fill="#1c0f14"/><circle cx="42" cy="35" r="4.4" fill="#1c0f14"/></g></g>
 <g class="hap" fill="none" stroke="#f2c94c" stroke-width="3.2" stroke-linecap="round"><path d="M14 37Q22 28 30 37"/><path d="M34 37Q42 28 50 37"/></g>
+<g class="cl" fill="none" stroke="#f2c94c" stroke-width="3.2" stroke-linecap="round"><path d="M14 35Q22 42 30 35"/><path d="M34 35Q42 42 50 35"/></g>
 <path d="M29.5 43H34.5L32 46.5Z" fill="#8b5d6e"/>
 <g class="bow"><path d="M32 51.5L21.5 46Q19.5 51.5 21.5 57Z" fill="#d23b3b"/><path d="M32 51.5L42.5 46Q44.5 51.5 42.5 57Z" fill="#d23b3b"/><rect x="29" y="48" width="6" height="7.2" rx="1.8" fill="#a82a2a"/></g>
 <g class="zz" fill="#f2c94c" font-family=DM Mono,monospace" font-weight="700" font-size="11"><text x="52" y="12">z</text></g>
@@ -1094,7 +1096,10 @@ fromHash();
 const sw=document.createElement('button');sw.id='catsw';sw.type='button';sw.title='Turn the cat on or off';sw.setAttribute('aria-label','Toggle the cursor cat');sw.textContent='\ud83d\udc31';document.body.appendChild(sw);
 let off=false;try{off=localStorage.getItem('jr-nocat')==='1'}catch(_){}
 const setCat=o=>{off=o;document.body.classList.toggle('nocat',o);sw.setAttribute('aria-pressed',String(!o));try{localStorage.setItem('jr-nocat',o?'1':'0')}catch(_){}};setCat(off);
-sw.onclick=()=>setCat(!off);
+const tip=document.createElement('div');tip.id='cattip';tip.setAttribute('role','status');tip.textContent='psst… the cat can be turned off. just tap this 🐱 button anytime';document.body.appendChild(tip);let tipT;const hideTip=()=>{clearTimeout(tipT);tip.classList.remove('on')};tip.onclick=hideTip;
+sw.onclick=()=>{setCat(!off);hideTip()};
+let seen=false;try{seen=sessionStorage.getItem('jr-cattip')==='1'}catch(_){}
+if(!seen)setTimeout(()=>{if(off||document.body.classList.contains('nocat'))return;tip.classList.add('on');try{sessionStorage.setItem('jr-cattip','1')}catch(_){}tipT=setTimeout(hideTip,9000)},15000);
 })();
 </script>
 <script>
