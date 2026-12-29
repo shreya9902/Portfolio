@@ -135,7 +135,7 @@ nav.bar button[aria-current="page"]{background:var(--navy);color:var(--paper)}na
 #cat.wave svg{animation:wav .5s ease-in-out 4}@keyframes wav{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
 #cat.purr svg{animation:prr .09s linear infinite}@keyframes prr{50%{transform:translateX(1px)}}#cat.purr .eyes{opacity:0}#cat.purr .hap{opacity:1}
 #cat.hop svg{animation:hop .4s ease-out}@keyframes hop{50%{transform:translateY(-22px)}}
-.paw{position:fixed;z-index:15;pointer-events:none;font-size:13px;opacity:.55;animation:pawf 1.6s forwards}@keyframes pawf{to{opacity:0;transform:scale(.7)}}
+
 @media (prefers-reduced-motion:reduce){#cat.wave svg,#cat.purr svg,#cat.hop svg{animation:none}}
 </style>
 <style id="mobile-css">
@@ -1006,6 +1006,7 @@ $('#ntAgain').onclick=()=>{ok.hidden=true;st.strokes=[];$('#ntMsg').value='';red
 <g class="eyes"><circle class="ring" cx="22" cy="35" r="8" fill="none" stroke="#f2c94c" stroke-width="3"/><circle class="ring" cx="42" cy="35" r="8" fill="none" stroke="#f2c94c" stroke-width="3"/><g class="pl" id="pl"><circle cx="22" cy="35" r="4.4" fill="#1c0f14"/><circle cx="42" cy="35" r="4.4" fill="#1c0f14"/></g></g>
 <g class="hap" fill="none" stroke="#f2c94c" stroke-width="3.2" stroke-linecap="round"><path d="M14 37Q22 28 30 37"/><path d="M34 37Q42 28 50 37"/></g>
 <path d="M29.5 43H34.5L32 46.5Z" fill="#8b5d6e"/>
+<g class="bow"><path d="M32 51.5L21.5 46Q19.5 51.5 21.5 57Z" fill="#d23b3b"/><path d="M32 51.5L42.5 46Q44.5 51.5 42.5 57Z" fill="#d23b3b"/><rect x="29" y="48" width="6" height="7.2" rx="1.8" fill="#a82a2a"/></g>
 <g class="zz" fill="#f2c94c" font-family=DM Mono,monospace" font-weight="700" font-size="11"><text x="52" y="12">z</text></g>
 </svg></div>
 <script>
@@ -1070,7 +1071,6 @@ addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;clearTimeout(holdT)
 addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-px,e.clientY-py)>6)clearTimeout(holdT)},true);
 addEventListener('pointerup',()=>{clearTimeout(holdT);purrOff()},true);addEventListener('pointercancel',()=>{clearTimeout(holdT);purrOff()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cat.classList.add('sleepy');else{cat.classList.remove('sleepy');idle=0;mood('happy',1500);say('welcome back!',2000)}});
-if(!touch&&!rm){let lpx=0,lpy=0,sd=1;setInterval(()=>{const r=cat.getBoundingClientRect(),cx=r.left+29,cy=r.top+52;if(Math.hypot(cx-lpx,cy-lpy)>46){const d=document.createElement('div');d.className='paw';d.textContent='🐾';d.style.left=(cx+sd*5)+'px';d.style.top=cy+'px';d.style.rotate=(Math.atan2(cy-lpy,cx-lpx)*180/Math.PI+90)+'deg';document.body.append(d);setTimeout(()=>d.remove(),1700);sd=-sd;lpx=cx;lpy=cy}},90)}
 loop();
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('#rip animate').forEach(n=>n.remove());
 })();
