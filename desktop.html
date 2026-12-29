@@ -938,8 +938,8 @@ const nav=()=>$('nav.bar [aria-current]');const pageHash=()=>{const b=nav();retu
 const openProj=i=>{const a=document.createElement('a');a.dataset.proj=i;a.hidden=true;document.body.appendChild(a);a.click();a.remove()};
 const navTo=re=>{const b=[...document.querySelectorAll('nav.bar [data-go]')].find(x=>re.test(x.textContent));if(b)b.click()};
 /* cover: tagline, quick list + resume */
-document.querySelectorAll('.cv .meta').forEach(m=>{m.textContent='I design money apps for people who aren\u2019t finance people'});
-document.querySelectorAll('.cv').forEach(cv=>{if(cv.querySelector('.cvx'))return;const x=document.createElement('div');x.className='cvx';x.innerHTML='<button type="button" data-qv>quick list</button><a href="Shreya-Sharma-Resume.pdf" target="_blank" rel="noopener">resume \u2193</a>';cv.appendChild(x)});
+document.querySelectorAll('.cv .meta').forEach(m=>{m.textContent='I make things make sense.'});
+document.querySelectorAll('.cv').forEach(cv=>{if(cv.querySelector('.cvx'))return;const x=document.createElement('div');x.className='cvx';x.innerHTML='<button type="button" data-qv>work</button><a href="Shreya-Sharma-Resume.pdf" target="_blank" rel="noopener">resume \u2193</a>';cv.appendChild(x)});
 /* quick list overlay */
 const q=document.createElement('div');q.id='qv';q.setAttribute('role','dialog');q.setAttribute('aria-modal','true');q.setAttribute('aria-label','Quick list of projects');
 const items=[...document.querySelectorAll('.pol')].sort((a,b)=>a.dataset.i-b.dataset.i).map(p=>`<li><button type="button" data-q="${p.dataset.i}"><b>${(+p.dataset.i+1+'').padStart(2,'0')}</b><strong>${p.querySelector('h3').textContent}</strong><em>${p.querySelector('.rt')?p.querySelector('.rt').textContent:''}</em><span>${p.querySelector('p').textContent}</span></button></li>`).join('');
