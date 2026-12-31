@@ -11,7 +11,7 @@
 var small=Math.min(screen.width,innerWidth)<1000||(matchMedia('(pointer:coarse)').matches&&innerWidth<1200);
 var force=/[?&]view=(desktop|mobile)/.exec(q);
 var m=force?force[1]==='mobile':small;
-location.replace((m?'mobile.html':'desktop.html')+h)})();
+location.replace((m?'mobile.html':'desktop.html')+q.replace(/[?&]view=(desktop|mobile)/,'').replace(/^&/,'?')+h)})();
 </script>
 <noscript><meta http-equiv="refresh" content="0;url=desktop.html"></noscript>
 </head><body><p><a href="desktop.html">Open the portfolio</a> · <a href="mobile.html">phone / tablet version</a></p></body></html>
